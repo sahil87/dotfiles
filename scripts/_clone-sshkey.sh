@@ -55,8 +55,8 @@ pull_keys() {
     info "Pulling SSH keys from $KEY_SOURCE..."
     if ! ssh-keygen -F "$KEY_SOURCE" &> /dev/null; then
         warn "$KEY_SOURCE's host key is not in known_hosts yet. ssh will show its fingerprint:"
-        warn "accept it only if it matches the one read on the mini itself"
-        warn "(ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub)."
+        warn "accept it only if it matches one read from a trusted source: another trusted Mac"
+        warn "(ssh-keygen -F $KEY_SOURCE -l) or the mini itself (ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub)."
     fi
 
     for key in "${SSH_KEYS[@]}"; do

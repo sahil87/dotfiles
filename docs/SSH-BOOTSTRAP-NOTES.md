@@ -8,7 +8,7 @@ dotfiles, tools and services belong in `lifetracker/guides/`.
 
 | Class | Machines | Tailscale setup | Continue after checkout |
 |---|---|---|---|
-| Trusted Mac | Laptops, Mac mini | As you (untagged); mini uses `--trusted` | `guides/setup_1trusted/mac.md` (mini: then `macmini.md`) |
+| Trusted Mac | Laptops, Mac mini | Laptops: script, as you (untagged). Mini: the GUI Tailscale app, then tag it `tag:trusted` in the admin console | `guides/setup_1trusted/mac.md` (mini: then `macmini.md`) |
 | Trusted VM | VMs on your own Proxmox hosts | `--trusted` | `guides/setup_1trusted/ubuntu-trusted.md` |
 | Dev VM | Org cloud, where others have root | `--dev` | `guides/setup_2dev/gcp.md` or `ubuntu-common.md` |
 | Edge VM | Service VMs | `--edge` | `guides/setup_3edge/ubuntu-edge.md` and the service README |
@@ -45,7 +45,7 @@ mkdir -p ~/code/bootstrap
 git clone https://github.com/sahil87/dotfiles.git ~/code/bootstrap/dotfiles
 cd ~/code/bootstrap/dotfiles
 # Run ONE, matching the table above:
-./scripts/setup-tailscale.sh --trusted   # trusted VM or Mac mini
+./scripts/setup-tailscale.sh --trusted   # trusted VM (Mac mini: the GUI app instead, see lifetracker macmini.md)
 # ./scripts/setup-tailscale.sh --dev     # dev VM
 # ./scripts/setup-tailscale.sh --edge    # edge VM
 # ./scripts/setup-tailscale.sh           # trusted laptop only
