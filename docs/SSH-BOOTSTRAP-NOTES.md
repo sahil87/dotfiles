@@ -8,7 +8,7 @@ dotfiles, tools and services belong in `lifetracker/guides/`.
 
 | Class | Machines | Tailscale setup | Continue after checkout |
 |---|---|---|---|
-| Trusted Mac | Laptop, Mac mini | As you (untagged); mini uses `--trusted` | `guides/setup_1trusted/macbook.md` (mini: then `macmini.md`) |
+| Trusted Mac | Laptops, Mac mini | As you (untagged); mini uses `--trusted` | `guides/setup_1trusted/mac.md` (mini: then `macmini.md`) |
 | Trusted VM | VMs on your own Proxmox hosts | `--trusted` | `guides/setup_1trusted/ubuntu-trusted.md` |
 | Dev VM | Org cloud, where others have root | `--dev` | `guides/setup_2dev/gcp.md` or `ubuntu-common.md` |
 | Edge VM | Service VMs | `--edge` | `guides/setup_3edge/ubuntu-edge.md` and the service README |
