@@ -53,11 +53,15 @@ pull_keys() {
     chmod 700 "$HOME/.ssh"
 
     info "Pulling SSH keys from $KEY_SOURCE..."
+    if ! ssh-keygen -F "$KEY_SOURCE" &> /dev/null; then
+        warn "$KEY_SOURCE's host key is not in known_hosts yet. ssh will show its fingerprint:"
+        warn "accept it only if it matches the one read on the mini itself"
+        warn "(ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub)."
+    fi
 
     for key in "${SSH_KEYS[@]}"; do
         info "  Fetching $key..."
-        scp -o StrictHostKeyChecking=accept-new \
-            "sahil@${KEY_SOURCE}:~/.ssh/${key}" \
+        scp "sahil@${KEY_SOURCE}:~/.ssh/${key}" \
             "$HOME/.ssh/${key}"
         scp "sahil@${KEY_SOURCE}:~/.ssh/${key}.pub" \
             "$HOME/.ssh/${key}.pub"
@@ -71,8 +75,8 @@ pull_keys() {
 print_next_steps() {
     echo
     info "Next steps:"
-    echo "  1. Test: ssh -T git@github.com"
-    echo "  2. Test: ssh -T git@github.com-work"
+    echo "  1. Generate this machine's own GitHub keys (lifetracker guides/setup_1trusted/mac.md, step 3)"
+    echo "  2. Then test: ssh -T git@github.com  and  ssh -T git@github.com-work"
 }
 
 clone_sshkeys() {
