@@ -46,7 +46,7 @@ check_existing_keys() {
     done
 
     if $all_exist; then
-        warn "All SSH keys already exist in ~/.ssh/"
+        warn "The ss key already exists in ~/.ssh/"
         read -p "Overwrite? (y/N) " -n 1 -r
         echo
         [[ $REPLY =~ ^[Yy]$ ]] || exit 0
@@ -57,7 +57,7 @@ pull_keys() {
     mkdir -p "$HOME/.ssh"
     chmod 700 "$HOME/.ssh"
 
-    info "Pulling SSH keys from $KEY_SOURCE..."
+    info "Pulling the ss key from $KEY_SOURCE..."
     if ! ssh-keygen -F "$KEY_SOURCE" &> /dev/null; then
         warn "$KEY_SOURCE's host key is not in known_hosts yet. ssh will show its fingerprint:"
         warn "accept it only if it matches one read from a trusted source: another trusted Mac"
@@ -74,7 +74,7 @@ pull_keys() {
         chmod 644 "$HOME/.ssh/${key}.pub"
     done
 
-    info "SSH keys installed successfully!"
+    info "ss key installed."
 }
 
 print_next_steps() {
