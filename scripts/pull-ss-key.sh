@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
-# Shared library for cloning SSH keys from remote server via Tailscale
-# Prerequisite: Tailscale connected (run setup-tailscale.sh first)
-# Usage: source this file, set SSH_KEYS array, then call clone_sshkeys
+# Pull the ss key (id_ed25519_ss) from the Mac mini over Tailscale onto a new trusted Mac.
+# Prerequisite: Tailscale connected (run setup-tailscale.sh first).
+# Only the ss key is shared between trusted machines. GitHub keys are per machine and per account
+# (id_ed25519_sahil87, id_ed25519_sahil-noon): generated on each machine, never copied.
 
 set -euo pipefail
+
+SSH_KEYS=(
+    "id_ed25519_ss"
+)
 
 # MagicDNS short name: resolves on any tailnet member, keeps the tailnet's domain out of this public repo
 KEY_SOURCE="${KEY_SOURCE:-sahils-mac-mini}"
@@ -79,11 +84,13 @@ print_next_steps() {
     echo "  2. Then test: ssh -T git@github.com  and  ssh -T git@github.com-work"
 }
 
-clone_sshkeys() {
-    echo "=== Pull SSH Keys via Tailscale ==="
+main() {
+    echo "=== Pull the ss key via Tailscale ==="
     echo
     check_tailscale
     check_existing_keys
     pull_keys
     print_next_steps
 }
+
+main "$@"
