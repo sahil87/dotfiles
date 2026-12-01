@@ -80,8 +80,7 @@ pull_keys() {
 print_next_steps() {
     echo
     info "Next steps:"
-    echo "  1. Generate this machine's own GitHub keys (lifetracker guides/setup_1trusted/mac.md, step 3)"
-    echo "  2. Then test: ssh -T git@github.com  and  ssh -T git@github.com-work"
+    echo "  Continue with lifetracker guides/setup_1trusted/mac.md, step 4 (Zap)"
 }
 
 main() {

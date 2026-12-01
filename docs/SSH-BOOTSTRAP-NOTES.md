@@ -36,7 +36,16 @@ On GCP, first use `gcloud compute ssh <vm> --tunnel-through-iap --strict-host-ke
 project and zone). Run setup as the user you'll work as. The private GCP guide's bootstrap script can
 prepare that user and the data disk from an existing trusted machine before these steps.
 
-**Mac:** install Git/Apple Command Line Tools if needed (`xcode-select --install`).
+**Mac:** set the hostname first: Tailscale names the device after it, and key comments and GitHub key
+titles use it (renaming later means renaming the Tailscale device in the admin console too). Then install
+Homebrew (it brings Apple's Command Line Tools), Git and GitHub CLI:
+
+```bash
+NAME=<machine-name>
+sudo scutil --set ComputerName "$NAME"; sudo scutil --set LocalHostName "$NAME"; sudo scutil --set HostName "$NAME"
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+brew install git gh
+```
 
 ## 2. Join Tailscale
 
@@ -74,21 +83,20 @@ Check from the trusted machine that `ssh <host> 'whoami; hostname'` works as the
 
 ### Trusted Mac or trusted VM
 
-On the new machine, install GitHub CLI (`brew install gh` on a Mac;
-[official Linux instructions](https://github.com/cli/cli/blob/trunk/docs/install_linux.md) on a VM).
-Generate a fresh personal-account key on this machine; don't overwrite an existing key:
+On a VM, install GitHub CLI ([official Linux instructions](https://github.com/cli/cli/blob/trunk/docs/install_linux.md));
+a Mac has it from step 1. Generate a fresh personal-account key on this machine; don't overwrite an existing key:
 
 ```bash
 mkdir -p ~/.ssh && chmod 700 ~/.ssh
-# Mac:
-ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_sahil87 -C "sahil87@$(hostname)"
-# Trusted VM: use this instead of the Mac command:
-# ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_github -C "sahil87@$(hostname)"
-gh auth login --hostname github.com --git-protocol ssh --web
+KEY=~/.ssh/id_ed25519_sahil87     # Mac
+# KEY=~/.ssh/id_ed25519_github    # trusted VM
+[ -e $KEY ] || ssh-keygen -t ed25519 -N "" -C "sahil87@$(hostname -s)-$(date +%F)" -f $KEY
+gh auth login --hostname github.com --git-protocol ssh --web --skip-ssh-key -s admin:public_key   # approve as sahil87
+gh ssh-key add $KEY.pub --title "$(hostname -s) $(date +%F)"
 ```
 
-Approve in the browser as **sahil87** and select the matching new `.pub` when asked to upload a key.
-Each machine has its own GitHub key, so it can be revoked independently.
+`gh auth login` can't title a key it uploads (it suggests "GitHub CLI"), so it skips the upload and
+`gh ssh-key add` titles the key after the machine. Each machine has its own GitHub key, so it can be revoked independently.
 
 ```bash
 ~/code/bootstrap/dotfiles/scripts/clone-sshconfig-init.sh
